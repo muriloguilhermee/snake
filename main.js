@@ -18,12 +18,17 @@ const canvas = document.getElementById('game');
     let running = false;
     let paused = false;
     let speed = 6;
-    let count = 0;
-
-    // Para animação suave
-    let lastTime = 0;
-    let step = grid;
     let progress = 0;
+    let lastTime = 0;
+
+    function resizeCanvas(){
+      let size = Math.min(window.innerWidth*0.9, window.innerHeight*0.7);
+      size = Math.floor(size/grid)*grid;
+      canvas.width = size;
+      canvas.height = size;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
 
     function setLevel(){
       const lvl = levelSelect.value;
@@ -33,7 +38,7 @@ const canvas = document.getElementById('game');
     }
 
     function initGame(){
-      snake = [{x: 200, y: 200}];
+      snake = [{x: grid*5, y: grid*5}];
       dx = grid;
       dy = 0;
       apple = randomApple();
@@ -63,7 +68,6 @@ const canvas = document.getElementById('game');
         progress = 0;
         stepSnake();
       }
-
       drawScene(progress/(1000/speed));
     }
 
@@ -104,10 +108,9 @@ const canvas = document.getElementById('game');
       ctx.arc(apple.x + grid/2, apple.y + grid/2, grid/2 - 3, 0, Math.PI*2);
       ctx.fill();
 
-      // cobra com interpolação suave
+      // cobra
       for(let i=0; i<snake.length; i++){
         let part = snake[i];
-        let next = snake[i+1];
         let x = part.x;
         let y = part.y;
 
@@ -132,7 +135,7 @@ const canvas = document.getElementById('game');
       ctx.fillStyle = 'rgba(0,0,0,0.5)';
       ctx.fillRect(0,0,canvas.width,canvas.height);
       ctx.fillStyle = '#fff';
-      ctx.font = '28px system-ui';
+      ctx.font = '20px system-ui';
       ctx.textAlign = 'center';
       ctx.fillText('Game Over! Pontos: ' + score, canvas.width/2, canvas.height/2);
     }
@@ -142,6 +145,17 @@ const canvas = document.getElementById('game');
       if(e.key === 'ArrowRight' && dx === 0){ dx = grid; dy = 0; }
       if(e.key === 'ArrowUp' && dy === 0){ dx = 0; dy = -grid; }
       if(e.key === 'ArrowDown' && dy === 0){ dx = 0; dy = grid; }
+    });
+
+    // Controles de toque
+    document.querySelectorAll('.arrow').forEach(btn => {
+      btn.addEventListener('click', ()=>{
+        const dir = btn.dataset.dir;
+        if(dir === 'left' && dx === 0){ dx = -grid; dy = 0; }
+        if(dir === 'right' && dx === 0){ dx = grid; dy = 0; }
+        if(dir === 'up' && dy === 0){ dx = 0; dy = -grid; }
+        if(dir === 'down' && dy === 0){ dx = 0; dy = grid; }
+      });
     });
 
     startBtn.addEventListener('click', ()=>{

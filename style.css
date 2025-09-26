@@ -8,6 +8,7 @@ body {
       background: #0f1724;
       font-family: system-ui, sans-serif;
       color: #e6eef8;
+      overflow: hidden;
     }
     canvas {
       background: #111827;
@@ -15,18 +16,23 @@ body {
       border-radius: 12px;
       margin-top: 10px;
       box-shadow: 0 0 20px rgba(96,165,250,0.4);
+      max-width: 95vw;
+      max-height: 70vh;
     }
     #hud {
       margin-top: 10px;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: bold;
+      text-align: center;
     }
     #hud span {
-      margin-right: 20px;
+      margin-right: 15px;
     }
     #controls {
       margin-bottom: 10px;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
     }
     button, select {
@@ -35,7 +41,36 @@ body {
       border-radius: 6px;
       font-weight: bold;
       cursor: pointer;
+      font-size: 14px;
     }
     button { background: #60a5fa; color: #0f1724; }
     button.ghost { background: transparent; border: 1px solid #60a5fa; color: #60a5fa; }
     select { background: #111827; color: #e6eef8; border: 1px solid #60a5fa; }
+
+    /* Controles de toque */
+    #mobileControls {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .arrow {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid #60a5fa;
+      background: rgba(17,24,39,0.8);
+      color: #60a5fa;
+      font-size: 28px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    @media (max-width: 768px){
+      #mobileControls { display: flex; }
+    }
