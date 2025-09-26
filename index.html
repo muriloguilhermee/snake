@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Snake Clássico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="controls">
+    <button id="startBtn">Iniciar</button>
+    <button id="pauseBtn" class="ghost">Pausar</button>
+    <button id="resetBtn" class="ghost">Reiniciar</button>
+    <label for="level">Nível:</label>
+    <select id="level">
+      <option value="easy">Fácil</option>
+      <option value="medium" selected>Médio</option>
+      <option value="hard">Difícil</option>
+    </select>
+  </div>
+  <canvas id="game" width="600" height="600"></canvas>
+  <div id="hud">
+    <span>Pontuação: <span id="score">0</span></span>
+    <span>Recorde: <span id="best">0</span></span>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
